@@ -1,40 +1,75 @@
-# OCD-PC (Phase 1)
-Run: `python3 -m http.server 8000`, then open http://localhost:8000 (opening index.html directly will not work).
-Deploy: Cloudflare Pages or Vercel, no framework, no build command, output directory = project root. HTTPS is required.
+# OCD-PC
 
-Works: folder selection and reconnect, recursive scan (pause, cancel, errors), categories, storage bar, largest files,
-filename/metadata search, exact duplicates (SHA-256, files up to 500 MB), light/dark theme, read-only import fallback.
-Browsers: Chrome and Edge support folder handles (Brave may need its File System Access flag). Firefox and Safari use import.
-Duplicate detection needs `Map.groupBy` (current browser versions).
+**Tidy your computer folders without handing your files to anyone.**
 
-Not built yet: content extraction, AI/LLM and embeddings, similarity and version detection, project relationships,
-organisation plans and file operations, undo, rules, PWA/offline.
-Next: Phase 2 (document extraction, previews, code analysis).
+OCD-PC is a browser app that scans a folder you choose, works out what is in it, finds duplicates and suggests where each file belongs. Nothing moves until you approve it. There is no account and no app server, and your files are not uploaded.
 
-## Version 2: how to test
-Run `python3 make_sample.py`, select `ocd-sample` in the app, then try My Folders, Duplicates, Organise, Apply, and Activity & Undo.
-Added: folder hierarchy, rule-based organise plan with preview, verified moves, activity journal and undo (empty folders created by a move remain).
+## Inspiration
 
-## Version 3
-Added: top navigation, white dot-grid theme, scan progress with time estimate, content reading (text, code, PDF, DOCX),
-versions, similar text and project detection, rules, assistant (WebLLM, needs WebGPU; not browser-tested), basic PWA.
-Not built: image, video and audio understanding, OCR, XLSX/PPTX text, embeddings and semantic search, Transformers.js,
-model choice, saved chat history and index, AI-generated plans, rename/copy operations, charts beyond the storage bar.
-Offline: reload once online first so the app files are cached.
+Downloads folders fill up with `final_v2.docx`, screenshots and receipts nobody can find again. Sorting them by hand is tedious, and uploading private files to an online service to do it feels wrong. OCD-PC does the sorting on your own machine and leaves the decisions to you.
 
-## Version 4
-Single workspace, search highlighting, editable default rules, Qwen 3.5 through WebLLM 0.2.89 (needs WebGPU; downloaded on first use, not bundled) and AI plan revision with approval.
+## How it works
 
-## Version 5
-One-screen workspace, automatic duplicate check and content reading, content-aware suggestions, knowledge graph, chat panel, notifications. Qwen 3.5 0.8B loads automatically (WebGPU). Extracted text is saved in this browser (IndexedDB).
+1. **Select a folder.** The app scans it, including subfolders.
+2. **It reads the files.** Text is pulled from documents and code, and from images using OCR.
+3. **It finds duplicates** by comparing SHA-256 fingerprints.
+4. **It suggests a place** for each file, using your rules, the file name, its contents and its type.
+5. **You review and apply.** Each file is copied, verified, and only then removed from its old location. You can undo moves.
 
-## Version 9.1
-UI: new design system (system type, quiet surfaces, short ease-out motion, press feedback, reduced-motion respected), no dot grid behind the header or navigation, redesigned Insights, Rules, Activity & Undo and Settings pages with empty states, and a guided tour that spotlights the real controls (arrow keys and Esc work).
-Rules: upload CSV, Excel or JSON (drag and drop, replace or add), download a sample (CSV, Excel, JSON), export current rules, delete one rule or all with confirmation, per-row validation.
-Files: every file is scanned and given a read state (read, name and type only, no text, too large, unreadable). Excel, PowerPoint, RTF and HTML are now read as well as text, code, PDF and Word. The model now reads every file that has text (it was capped at 60). Coverage is shown in Insights.
-Memory security: text read from files is encrypted (AES-GCM, non-extractable key), passwords and card numbers are masked before storing, it expires after the retention you choose (default 1 day, or “Don’t keep”), is swept every 5 minutes, and is erased from memory and storage after 30 minutes of inactivity. “Forget everything now” and Disconnect also erase it. Limit: code running on this same page could still ask the browser to decrypt, so the Content-Security-Policy stays strict and no third-party script is allowed beyond the pinned libraries on cdn.jsdelivr.net.
-Console errors such as `chrome-extension://invalid/`, `web_accessible_resources` and `antd.min.css ... default-src 'self'` come from another browser extension injecting into the page, not from OCD-PC. Test in an Incognito window with extensions off to confirm. The policy is intentionally not loosened to let those through.
-Suggestions or bugs: girishpawar.connect@gmail.com
+## Features
 
-## Version 10
-Images are read with on-device OCR (English; Tesseract is downloaded from cdn.jsdelivr.net on first use). HEIC and TIFF previews, ODT/ODS/ODP/EPUB reading, ZIP listing, stricter content matching, support link.
+- **Organising:** folder preview, editable rules, and rule import and export (CSV, Excel, JSON)
+- **Reading:** PDF, Word, Excel, PowerPoint, OpenDocument, EPUB, RTF, text, code and images (English OCR)
+- **Previews:** images (including HEIC and TIFF), video, audio, PDF, ZIP contents and document text
+- **Duplicates and versions:** identical files, likely versions and similar text
+- **Exploring:** search by name or content, storage insights and a knowledge graph
+- **Assistant:** ask about your files or adjust the plan, using a model that runs in your browser
+- **Comfort:** light and dark themes, guided tour, activity log
+
+## Why OCD-PC
+
+- **Private:** files are processed on your device.
+- **Safe:** nothing is overwritten, and deleted duplicates go to an `OCD Trash` folder.
+- **In your control:** suggestions wait for approval, and folders you named yourself are left alone.
+- **Simple:** plain HTML, CSS and JavaScript with no build step.
+
+## Privacy
+
+Libraries, OCR data and AI models are downloaded from public hosts such as jsDelivr and Hugging Face. Your file contents are not sent to them.
+
+Text read from files is saved in your browser, encrypted, with passwords and card numbers masked. It expires after one day by default, and you can change this or choose to keep nothing.
+
+## Requirements
+
+| Need | Details |
+|---|---|
+| Organising files | Chrome or Edge on a computer |
+| Other browsers | Read-only: browse and search, no moving |
+| AI assistant | WebGPU. The model is a large first-time download |
+
+## Run locally
+
+```bash
+python3 -m http.server 8000
+```
+
+Then open <http://localhost:8000>. Opening `index.html` directly will not work.
+
+## Deploy with GitHub Pages
+
+1. Create a repository and upload the **contents** of the project folder, so `index.html` is at the top level.
+2. Go to **Settings → Pages**.
+3. Under **Build and deployment**, choose **Deploy from a branch**, then `main` and `/ (root)`.
+4. Your app appears at `https://<username>.github.io/<repository>/` after a few minutes.
+
+## Limits
+
+- Video and audio are sorted by name and type only.
+- Old `.doc`, `.xls` and `.ppt` files are not read.
+- Files over 20 MB are not read, apart from plain text types. Files over 500 MB are not moved or checked for duplicates.
+- Try it on a copy of a folder first.
+
+## Support
+
+- [Buy me a coffee](https://buymeacoffee.com/girishpawam)
+- Bugs and ideas: girishpawar.connect@gmail.com
