@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob:; media-src blob:; frame-src blob:; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob: https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://raw.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="color-scheme" content="dark light">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml"><title>OCD-PC</title><link rel="stylesheet" href="css/main.css"></head>
+<body>
+<header id="top"><div class="brand"><i aria-hidden="true">OC</i>OCD-PC</div><button id="pick" class="primary">Select folder</button><input id="fallback" type="file" webkitdirectory hidden><span id="where">No folder selected</span><input id="search" type="search" placeholder="Search names and contents" aria-label="Search names and contents"><button id="pause" hidden>Pause</button><button id="cancel" hidden>Cancel</button><button id="bell" class="icon" aria-label="Notifications" title="Notifications"></button><button id="help" class="icon" aria-label="Show the tour" title="Show the tour"></button></header>
+<aside id="side"><nav aria-label="Main">
+<a href="#overview"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Workspace</a>
+<a href="#insights"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Insights</a>
+<a href="#rules"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/></svg>Rules</a>
+<a href="#activity"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 103-6M4 4v4h4M12 8v5l3 2"/></svg>Activity &amp; Undo</a>
+<hr><a href="#settings"><svg viewBox="0 0 24 24"><path d="M4 8h10M18 8h2M4 16h2M10 16h10M16 6v4M8 14v4"/></svg>Settings</a></nav>
+<div class="side-foot"><p id="status" role="status"></p><a class="feedback" href="https://buymeacoffee.com/girishpawam" target="_blank" rel="noopener noreferrer">☕ Buy me a coffee</a><a id="feedback" class="feedback" href="mailto:girishpawar.connect@gmail.com"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg>Suggest an update or report a bug</a></div></aside>
+<main id="view"></main><aside id="chat" aria-label="Assistant"></aside><div id="notes" hidden></div>
+<script type="module" src="js/app.js"></script></body></html>
